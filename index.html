@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Corps Humain — Français Médical</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080e1c;
+  --surface: #0f1928;
+  --surface2: #162035;
+  --surface3: #1e2d47;
+  --border: rgba(80,140,230,0.12);
+  --accent: #4d8ef0;
+  --accent-glow: rgba(77,142,240,0.25);
+  --gold: #e8c97a;
+  --gold-glow: rgba(232,201,122,0.2);
+  --green: #52d9a0;
+  --text: #d8e4f8;
+  --text-muted: #6a83aa;
+  --body-stroke: #3a6aac;
+  --body-fill: #0f2044;
+  --hotspot-color: #e8c97a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(77,142,240,0.06) 0%, transparent 100%);
+  flex-shrink: 0;
+}
+.header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+header .subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.level-legend {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.dot { width:8px; height:8px; border-radius:50%; }
+.dot-a1 { background: var(--green); }
+.dot-a2 { background: var(--accent); }
+.dot-b1 { background: var(--gold); }
+
+/* MAIN */
+.main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* BODY DIAGRAM */
+.diagram-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+.diagram-section::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(77,142,240,0.04) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hint-text {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+  opacity: 0.6;
+  animation: fadeInUp 1s ease 0.5s both;
+}
+
+.body-wrapper {
+  position: relative;
+  width: 200px;
+  height: 510px;
+  animation: fadeInUp 0.8s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity:0; transform: translateY(12px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* BODY SVG */
+.body-svg {
+  width: 200px;
+  height: 510px;
+  position: absolute;
+  top: 0; left: 0;
+  filter: drop-shadow(0 0 18px rgba(77,142,240,0.12));
+}
+
+/* HOTSPOTS */
+.hs {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 10;
+}
+.hs-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--hotspot-color);
+  opacity: 0;
+  animation: ringPulse 2.8s ease-in-out infinite;
+}
+.hs-dot {
+  position: absolute;
+  inset: 0;
+  background: var(--hotspot-color);
+  border-radius: 50%;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 0 6px var(--gold-glow);
+}
+.hs:hover .hs-dot, .hs.active .hs-dot {
+  transform: scale(1.4);
+  box-shadow: 0 0 14px rgba(232,201,122,0.6);
+}
+.hs.active .hs-dot { background: #fff; }
+@keyframes ringPulse {
+  0%   { transform: scale(1); opacity: 0.6; }
+  60%  { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
+}
+/* stagger animations */
+.hs:nth-child(1)  .hs-ring { animation-delay: 0s; }
+.hs:nth-child(2)  .hs-ring { animation-delay: 0.25s; }
+.hs:nth-child(3)  .hs-ring { animation-delay: 0.5s; }
+.hs:nth-child(4)  .hs-ring { animation-delay: 0.75s; }
+.hs:nth-child(5)  .hs-ring { animation-delay: 1s; }
+.hs:nth-child(6)  .hs-ring { animation-delay: 1.25s; }
+.hs:nth-child(7)  .hs-ring { animation-delay: 1.5s; }
+.hs:nth-child(8)  .hs-ring { animation-delay: 0.2s; }
+.hs:nth-child(9)  .hs-ring { animation-delay: 0.4s; }
+.hs:nth-child(10) .hs-ring { animation-delay: 0.6s; }
+.hs:nth-child(11) .hs-ring { animation-delay: 0.8s; }
+.hs:nth-child(12) .hs-ring { animation-delay: 1.0s; }
+.hs:nth-child(13) .hs-ring { animation-delay: 1.2s; }
+
+/* INFO PANEL */
+.info-panel {
+  width: 0;
+  overflow: hidden;
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  border-left: 1px solid transparent;
+  background: var(--surface);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+.info-panel.open {
+  width: 400px;
+  border-left-color: var(--border);
+}
+.panel-inner {
+  width: 400px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* PANEL HEADER */
+.panel-head {
+  padding: 1.8rem 1.8rem 1.4rem;
+  background: linear-gradient(135deg, var(--surface3), var(--surface2));
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  position: relative;
+}
+.close-btn {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+.close-btn:hover { background: rgba(255,255,255,0.08); color: var(--text); }
+
+.panel-fr-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.6rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.panel-zh { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.7rem; }
+.panel-pron {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: rgba(77,142,240,0.1);
+  border: 1px solid rgba(77,142,240,0.2);
+  padding: 0.18rem 0.6rem;
+  border-radius: 20px;
+}
+
+/* PANEL BODY */
+.panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.4rem 1.8rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface3) transparent;
+}
+.panel-body::-webkit-scrollbar { width: 4px; }
+.panel-body::-webkit-scrollbar-track { background: transparent; }
+.panel-body::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 4px; }
+
+/* KEY PHRASE */
+.phrase-box {
+  background: linear-gradient(135deg, rgba(232,201,122,0.07), rgba(232,201,122,0.02));
+  border: 1px solid rgba(232,201,122,0.18);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.4rem;
+}
+.phrase-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+.phrase-fr {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #fff;
+  margin-bottom: 0.2rem;
+}
+.phrase-zh { font-size: 0.78rem; color: var(--text-muted); }
+
+/* SECTION */
+.sec { margin-bottom: 1.3rem; }
+.sec-title {
+  font-size: 0.63rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-bottom: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sec-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* LIST ITEMS */
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(77,142,240,0.05);
+}
+.item:last-child { border-bottom: none; }
+.badge {
+  flex-shrink: 0;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.14rem 0.35rem;
+  border-radius: 3px;
+  margin-top: 3px;
+}
+.A1 { background: rgba(82,217,160,0.12); color: var(--green); border: 1px solid rgba(82,217,160,0.2); }
+.A2 { background: rgba(77,142,240,0.12); color: var(--accent); border: 1px solid rgba(77,142,240,0.2); }
+.B1 { background: rgba(232,201,122,0.12); color: var(--gold); border: 1px solid rgba(232,201,122,0.2); }
+.item-fr { font-size: 0.9rem; color: var(--text); line-height: 1.3; }
+.item-zh { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+/* DIALOGUE */
+.dlg {
+  background: var(--surface3);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.6rem;
+}
+.dlg-who {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+.dlg-fr { font-size: 0.85rem; color: var(--text); line-height: 1.4; }
+.dlg-zh { font-size: 0.73rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+/* EMPTY STATE */
+.empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+  gap: 0.8rem;
+}
+.empty-icon { font-size: 2.5rem; opacity: 0.25; }
+.empty-hint { font-size: 0.82rem; line-height: 1.6; }
+
+/* FOOTER NOTE */
+.view-note {
+  text-align: center;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  opacity: 0.5;
+  margin-top: 0.6rem;
+  letter-spacing: 0.04em;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <h1>🇫🇷 Le Corps Humain</h1>
+    <span class="subtitle">人体 · 法语医学词汇 · A1–B1</span>
+  </div>
+  <div class="level-legend">
+    <div class="legend-item"><div class="dot dot-a1"></div>A1 入门</div>
+    <div class="legend-item"><div class="dot dot-a2"></div>A2 初级</div>
+    <div class="legend-item"><div class="dot dot-b1"></div>B1 中级</div>
+  </div>
+</header>
+
+<div class="main">
+  <!-- DIAGRAM -->
+  <div class="diagram-section">
+    <div class="hint-text">点击发光的圆点探索身体部位</div>
+    <div class="body-wrapper" id="bodyWrapper">
+
+      <!-- SVG HUMAN BODY -->
+      <svg class="body-svg" viewBox="0 0 200 510" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bodyGrad" cx="50%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="#142554"/>
+            <stop offset="100%" stop-color="#0a1530"/>
+          </radialGradient>
+          <filter id="bodyGlow">
+            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- BODY GROUP -->
+        <g fill="url(#bodyGrad)" stroke="#3d6db8" stroke-width="1.2" stroke-linejoin="round" filter="url(#bodyGlow)">
+          <!-- HEAD -->
+          <ellipse cx="100" cy="46" rx="34" ry="40"/>
+          <!-- NECK -->
+          <path d="M 90 84 L 90 102 Q 100 108 110 102 L 110 84 Q 100 90 90 84 Z"/>
+          <!-- TORSO - main body -->
+          <path d="M 60 108 Q 44 116 38 132 L 28 155 L 24 240 L 26 295 L 44 295 L 46 238 L 52 170 L 62 152 L 64 280 L 136 280 L 138 152 L 148 170 L 154 238 L 156 295 L 174 295 L 176 240 L 172 155 L 162 132 Q 156 116 140 108 L 122 104 L 100 106 L 78 104 Z"/>
+          <!-- LEFT HAND -->
+          <ellipse cx="35" cy="306" rx="12" ry="16"/>
+          <!-- RIGHT HAND -->
+          <ellipse cx="165" cy="306" rx="12" ry="16"/>
+          <!-- LEFT UPPER LEG -->
+          <path d="M 64 280 L 62 378 Q 62 392 78 394 Q 95 392 94 378 L 92 280 Z"/>
+          <!-- LEFT KNEE -->
+          <ellipse cx="78" cy="397" rx="17" ry="13"/>
+          <!-- LEFT SHIN -->
+          <path d="M 63 406 L 62 475 L 94 475 L 94 406 Q 78 414 63 406 Z"/>
+          <!-- LEFT FOOT -->
+          <path d="M 60 472 L 58 492 L 100 492 L 104 476 L 94 472 Z"/>
+          <!-- RIGHT UPPER LEG -->
+          <path d="M 108 280 L 106 378 Q 106 392 122 394 Q 138 392 138 378 L 136 280 Z"/>
+          <!-- RIGHT KNEE -->
+          <ellipse cx="122" cy="397" rx="17" ry="13"/>
+          <!-- RIGHT SHIN -->
+          <path d="M 106 406 L 106 475 L 138 475 L 138 406 Q 122 414 106 406 Z"/>
+          <!-- RIGHT FOOT -->
+          <path d="M 96 472 L 96 476 L 100 492 L 142 492 L 140 472 Z"/>
+        </g>
+
+        <!-- FACE SUBTLE FEATURES -->
+        <g fill="rgba(100,160,230,0.08)" stroke="none">
+          <ellipse cx="88" cy="40" rx="5.5" ry="6.5"/>
+          <ellipse cx="112" cy="40" rx="5.5" ry="6.5"/>
+          <ellipse cx="100" cy="52" rx="4" ry="3"/>
+        </g>
+
+        <!-- SHOULDER LINES -->
+        <line x1="60" y1="108" x2="44" y2="116" stroke="rgba(100,160,230,0.2)" stroke-width="0.8"/>
+        <line x1="140" y1="108" x2="156" y2="116" stroke="rgba(100,160,230,0.2)" stroke-width="0.8"/>
+        <!-- CENTER LINE -->
+        <line x1="100" y1="108" x2="100" y2="280" stroke="rgba(100,160,230,0.1)" stroke-width="0.8" stroke-dasharray="3,4"/>
+        <!-- CHEST LINE -->
+        <path d="M 68 160 Q 100 168 132 160" fill="none" stroke="rgba(100,160,230,0.12)" stroke-width="0.8"/>
+        <!-- WAIST LINE -->
+        <path d="M 66 218 Q 100 226 134 218" fill="none" stroke="rgba(100,160,230,0.1)" stroke-width="0.8"/>
+      </svg>
+
+      <!-- HOTSPOTS (positioned absolutely over SVG) -->
+      <!-- SVG is 200px wide × 510px tall, wrapper is same -->
+      <!-- x,y match SVG coordinate / SVG natural size -->
+
+      <!-- Tête (head center top) -->
+      <div class="hs" style="left:100px; top:30px" data-part="tete" onclick="openPanel('tete')">
+        <div class="hs-ring"></div><div class="hs-dot"></div>
+      </div>
+
+      <!-- Œil / Yeux (eyes) -->
+      <div class="hs" style="left:88px; top:40px" data-part="yeux" onclick="openPanel('yeux')">
+        <div class="hs-ring"></div><div class="hs-dot"></div>
+      </div>
+
+      <!-- Nez (nose) -->
+      <div class="hs" style="left:100px; top:54px" data-part="nez" onclick="openPanel('nez')">
+        <div class="hs-ring"></div><div class="hs-dot"></div>
+      </div>
+
+      <!-- Oreille (ear - left ear of figure = right side visually) -->
+      <div class="hs" style="left:68px; top:46px" data-part="oreille" onclick="openPanel('oreille')">
+        <div class="hs-ring"></div><div class="hs-dot"></div>
+      </div>
+
+      <!-- Gorge (throat) -->
+      <div class="hs" style="left:100px; top:96px" data-part="gorge" onclick="openPanel('gorge')">
+        <div class="hs-ring"></div><div class="hs-dot"></div>
+      </div>
+
+      <!-- Poitrine / chest -->
+      <div class="hs" style="left:86px; top:155px" data-part="poitrine" onclick="openPanel('poitrine')">
+        <div class="hs-ring"></div><div class="hs-dot"></div>
+      </div>
+
+      <!-- Ventre (stomach) -->
+      <div class="hs" style="left:100px; top:225px" data-part="ventre" onclick="openPanel('ventre')">
+        <div class="hs-ring"></div><div class="hs-dot"></div>
+      </div>
+
+      <!-- Dos (back) - shown on right side with label -->
+      <div class="hs" style="left:134px; top:190px" data-part="dos" onclick="openPanel('dos')">
+        <div class="hs-ring"></div><div class="hs-dot"></div>
+      </div>
+
+      <!-- Bras (arm) -->
+      <div class="hs" style="left:32px; top:198px" data-part="bras" onclick="openPanel('bras')">
+        <div class="hs-ring"></div><div class="hs-dot"></div>
+      </div>
+
+      <!-- Main (hand) -->
+      <div class="hs" style="left:35px; top:304px" data-part="main" onclick="openPanel('main')">
+        <div class="hs-ring"></div><div class="hs-dot"></div>
+      </div>
+
+      <!-- Genou (knee) -->
+      <div class="hs" style="left:78px; top:395px" data-part="genou" onclick="openPanel('genou')">
+        <div class="hs-ring"></div><div class="hs-dot"></div>
+      </div>
+
+      <!-- Jambe (leg / shin) -->
+      <div class="hs" style="left:78px; top:445px" data-part="jambe" onclick="openPanel('jambe')">
+        <div class="hs-ring"></div><div class="hs-dot"></div>
+      </div>
+
+      <!-- Pied (foot) -->
+      <div class="hs" style="left:80px; top:484px" data-part="pied" onclick="openPanel('pied')">
+        <div class="hs-ring"></div><div class="hs-dot"></div>
+      </div>
+
+    </div><!-- body-wrapper -->
+    <div class="view-note">前视图 · Vue de face</div>
+  </div><!-- diagram-section -->
+
+  <!-- INFO PANEL -->
+  <div class="info-panel" id="infoPanel">
+    <div class="panel-inner">
+      <div id="panelContent" style="height:100%;display:flex;flex-direction:column;">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </div>
+
+</div><!-- main -->
+
+<script>
+const data = {
+  tete: {
+    fr: "La tête",
+    zh: "头部",
+    pron: "/tɛt/",
+    phrase: { fr: "J'ai mal à la tête.", zh: "我头痛。" },
+    symptoms: [
+      { fr: "J'ai mal à la tête.", zh: "我头痛。", lv: "A1" },
+      { fr: "J'ai de la fièvre.", zh: "我发烧了。", lv: "A1" },
+      { fr: "J'ai des vertiges.", zh: "我头晕。", lv: "A2" },
+      { fr: "J'ai une migraine.", zh: "我有偏头痛。", lv: "A2" },
+      { fr: "J'ai du mal à me concentrer.", zh: "我难以集中注意力。", lv: "B1" },
+    ],
+    remedies: [
+      { fr: "Reposez-vous dans le calme.", zh: "在安静的地方休息。", lv: "A1" },
+      { fr: "Buvez beaucoup d'eau.", zh: "多喝水。", lv: "A1" },
+      { fr: "Prenez un analgésique.", zh: "服用止痛药。", lv: "A2" },
+      { fr: "Évitez les écrans.", zh: "避免看屏幕。", lv: "A2" },
+      { fr: "Appliquez une compresse froide sur le front.", zh: "在额头敷冷毛巾。", lv: "B1" },
+    ],
+    dialogues: [
+      { who: "Médecin 医生", fr: "Depuis quand avez-vous mal à la tête ?", zh: "您头痛多久了？" },
+      { who: "Patient 患者", fr: "Depuis hier matin. C'est une douleur forte.", zh: "从昨天早上开始。疼痛很剧烈。" },
+      { who: "Médecin 医生", fr: "Prenez de l'ibuprofène et reposez-vous.", zh: "请服用布洛芬并好好休息。" },
+    ]
+  },
+  yeux: {
+    fr: "Les yeux",
+    zh: "眼睛",
+    pron: "/jø/",
+    phrase: { fr: "J'ai les yeux qui piquent.", zh: "我的眼睛刺痛。" },
+    symptoms: [
+      { fr: "J'ai les yeux rouges.", zh: "我眼睛充血。", lv: "A1" },
+      { fr: "J'ai les yeux qui piquent.", zh: "我眼睛刺痛/痒。", lv: "A2" },
+      { fr: "J'ai du mal à voir de loin.", zh: "我看远处有困难。", lv: "A2" },
+      { fr: "Ma vision est floue.", zh: "我的视线模糊。", lv: "B1" },
+      { fr: "J'ai les larmes aux yeux.", zh: "我眼睛流眼泪。", lv: "B1" },
+    ],
+    remedies: [
+      { fr: "Reposez vos yeux.", zh: "让眼睛休息一下。", lv: "A1" },
+      { fr: "Utilisez des gouttes oculaires.", zh: "使用眼药水。", lv: "A2" },
+      { fr: "Réduisez le temps d'écran.", zh: "减少使用屏幕的时间。", lv: "A2" },
+      { fr: "Consultez un ophtalmologue.", zh: "咨询眼科医生。", lv: "B1" },
+    ],
+    dialogues: [
+      { who: "Médecin 医生", fr: "Vous portez des lunettes ou des lentilles ?", zh: "您戴眼镜还是隐形眼镜？" },
+      { who: "Patient 患者", fr: "Je porte des lunettes, mais mes yeux sont rouges depuis deux jours.", zh: "我戴眼镜，但眼睛已经充血两天了。" },
+      { who: "Médecin 医生", fr: "Je vais vous prescrire des gouttes.", zh: "我给您开眼药水。" },
+    ]
+  },
+  nez: {
+    fr: "Le nez",
+    zh: "鼻子",
+    pron: "/ne/",
+    phrase: { fr: "J'ai le nez qui coule.", zh: "我流鼻涕。" },
+    symptoms: [
+      { fr: "J'ai le nez bouché.", zh: "我鼻子堵塞。", lv: "A1" },
+      { fr: "J'ai le nez qui coule.", zh: "我流鼻涕。", lv: "A1" },
+      { fr: "J'éternue beaucoup.", zh: "我打了很多喷嚏。", lv: "A2" },
+      { fr: "J'ai du sang qui sort du nez.", zh: "我流鼻血。", lv: "A2" },
+      { fr: "Je n'ai plus d'odorat.", zh: "我失去了嗅觉。", lv: "B1" },
+    ],
+    remedies: [
+      { fr: "Mouchez-vous.", zh: "擤鼻涕。", lv: "A1" },
+      { fr: "Utilisez un spray nasal.", zh: "使用鼻腔喷雾。", lv: "A2" },
+      { fr: "Buvez un thé chaud.", zh: "喝热茶。", lv: "A1" },
+      { fr: "Faites des inhalations de vapeur.", zh: "进行蒸汽吸入。", lv: "B1" },
+    ],
+    dialogues: [
+      { who: "Médecin 医生", fr: "Vous avez de la fièvre en plus ?", zh: "您同时也发烧吗？" },
+      { who: "Patient 患者", fr: "Non, mais j'ai le nez très bouché.", zh: "没有，但我鼻子非常堵。" },
+      { who: "Médecin 医生", fr: "C'est probablement un rhume. Reposez-vous.", zh: "可能是感冒，请好好休息。" },
+    ]
+  },
+  oreille: {
+    fr: "L'oreille",
+    zh: "耳朵",
+    pron: "/ɔʁɛj/",
+    phrase: { fr: "J'ai mal aux oreilles.", zh: "我耳朵痛。" },
+    symptoms: [
+      { fr: "J'ai mal aux oreilles.", zh: "我耳朵疼。", lv: "A1" },
+      { fr: "J'entends mal.", zh: "我听力不好。", lv: "A1" },
+      { fr: "J'ai des bourdonnements.", zh: "我耳鸣。", lv: "A2" },
+      { fr: "J'ai une infection à l'oreille.", zh: "我耳朵感染了。", lv: "B1" },
+      { fr: "J'ai une sensation d'oreille bouchée.", zh: "我感觉耳朵堵塞。", lv: "B1" },
+    ],
+    remedies: [
+      { fr: "Évitez les bruits forts.", zh: "避免嘈杂的声音。", lv: "A1" },
+      { fr: "Consultez un médecin.", zh: "去看医生。", lv: "A1" },
+      { fr: "Prenez des antibiotiques sur ordonnance.", zh: "按处方服用抗生素。", lv: "B1" },
+      { fr: "Mettez une compresse chaude.", zh: "敷热毛巾。", lv: "A2" },
+    ],
+    dialogues: [
+      { who: "Médecin 医生", fr: "Depuis quand avez-vous mal à l'oreille ?", zh: "您耳朵疼了多久？" },
+      { who: "Patient 患者", fr: "Depuis trois jours. J'entends moins bien aussi.", zh: "三天了。我听力也下降了。" },
+      { who: "Médecin 医生", fr: "Je vais examiner votre oreille.", zh: "我来检查一下您的耳朵。" },
+    ]
+  },
+  gorge: {
+    fr: "La gorge",
+    zh: "喉咙",
+    pron: "/ɡɔʁʒ/",
+    phrase: { fr: "J'ai mal à la gorge.", zh: "我喉咙痛。" },
+    symptoms: [
+      { fr: "J'ai mal à la gorge.", zh: "我喉咙疼。", lv: "A1" },
+      { fr: "J'ai du mal à avaler.", zh: "我吞咽困难。", lv: "A2" },
+      { fr: "J'ai la voix enrouée.", zh: "我声音沙哑。", lv: "A2" },
+      { fr: "J'ai perdu la voix.", zh: "我失声了。", lv: "A2" },
+      { fr: "J'ai une angine.", zh: "我患了扁桃体炎。", lv: "B1" },
+    ],
+    remedies: [
+      { fr: "Buvez un thé au miel.", zh: "喝蜂蜜茶。", lv: "A1" },
+      { fr: "Utilisez des pastilles.", zh: "使用喉糖。", lv: "A2" },
+      { fr: "Gargarisez-vous à l'eau salée.", zh: "用盐水漱口。", lv: "B1" },
+      { fr: "Évitez de parler trop.", zh: "避免说太多话。", lv: "A2" },
+    ],
+    dialogues: [
+      { who: "Médecin 医生", fr: "Ouvrez la bouche, s'il vous plaît.", zh: "请张开嘴。" },
+      { who: "Patient 患者", fr: "J'ai très mal à la gorge depuis deux jours.", zh: "我喉咙疼了两天了，很严重。" },
+      { who: "Médecin 医生", fr: "C'est une angine. Je vous prescris des antibiotiques.", zh: "这是扁桃体炎，我给您开抗生素。" },
+    ]
+  },
+  poitrine: {
+    fr: "La poitrine",
+    zh: "胸部",
+    pron: "/pwatʁin/",
+    phrase: { fr: "J'ai une douleur dans la poitrine.", zh: "我胸口痛。" },
+    symptoms: [
+      { fr: "J'ai une douleur dans la poitrine.", zh: "我胸口痛。", lv: "A2" },
+      { fr: "J'ai du mal à respirer.", zh: "我呼吸困难。", lv: "A1" },
+      { fr: "Je tousse beaucoup.", zh: "我咳嗽很厉害。", lv: "A1" },
+      { fr: "J'ai une sensation d'oppression.", zh: "我有压迫感。", lv: "B1" },
+      { fr: "J'ai des palpitations.", zh: "我心悸。", lv: "B1" },
+    ],
+    remedies: [
+      { fr: "Respirez lentement et profondément.", zh: "慢慢深呼吸。", lv: "A2" },
+      { fr: "Appelez le 15 (SAMU) si c'est grave.", zh: "如果严重，请拨打15（急救）。", lv: "A2" },
+      { fr: "Évitez les efforts physiques.", zh: "避免体力活动。", lv: "A2" },
+      { fr: "Consultez un médecin d'urgence.", zh: "立即就医。", lv: "B1" },
+    ],
+    dialogues: [
+      { who: "Médecin 医生", fr: "La douleur est continue ou par intermittence ?", zh: "疼痛是持续性的还是间歇性的？" },
+      { who: "Patient 患者", fr: "C'est intermittent. Ça fait mal quand je respire.", zh: "是间歇性的。呼吸时会痛。" },
+      { who: "Médecin 医生", fr: "Je vais vous faire une radio des poumons.", zh: "我给您做一个肺部X光检查。" },
+    ]
+  },
+  ventre: {
+    fr: "Le ventre",
+    zh: "腹部/肚子",
+    pron: "/vɑ̃tʁ/",
+    phrase: { fr: "J'ai mal au ventre.", zh: "我肚子痛。" },
+    symptoms: [
+      { fr: "J'ai mal au ventre.", zh: "我肚子痛。", lv: "A1" },
+      { fr: "J'ai la nausée.", zh: "我感到恶心。", lv: "A1" },
+      { fr: "J'ai vomi.", zh: "我呕吐了。", lv: "A1" },
+      { fr: "J'ai de la diarrhée.", zh: "我腹泻。", lv: "A2" },
+      { fr: "Je suis constipé(e).", zh: "我便秘了。", lv: "A2" },
+      { fr: "J'ai des crampes abdominales.", zh: "我腹部痉挛。", lv: "B1" },
+    ],
+    remedies: [
+      { fr: "Mangez léger.", zh: "吃清淡食物。", lv: "A1" },
+      { fr: "Buvez de l'eau régulièrement.", zh: "定时补充水分。", lv: "A1" },
+      { fr: "Évitez les aliments gras.", zh: "避免油腻食物。", lv: "A2" },
+      { fr: "Prenez du charbon activé.", zh: "服用活性炭。", lv: "B1" },
+    ],
+    dialogues: [
+      { who: "Médecin 医生", fr: "Où avez-vous mal exactement ?", zh: "您具体哪里痛？" },
+      { who: "Patient 患者", fr: "Ici, en bas à droite. Ça fait très mal.", zh: "这里，右下方。非常痛。" },
+      { who: "Médecin 医生", fr: "Je vais vous faire une échographie.", zh: "我给您做超声波检查。" },
+    ]
+  },
+  dos: {
+    fr: "Le dos",
+    zh: "背部",
+    pron: "/do/",
+    phrase: { fr: "J'ai mal au dos.", zh: "我背痛。" },
+    symptoms: [
+      { fr: "J'ai mal au dos.", zh: "我背痛。", lv: "A1" },
+      { fr: "J'ai le dos raide.", zh: "我背部僵硬。", lv: "A2" },
+      { fr: "J'ai des tensions musculaires.", zh: "我肌肉紧张。", lv: "B1" },
+      { fr: "Je me suis fait un lumbago.", zh: "我腰扭了。", lv: "B1" },
+    ],
+    remedies: [
+      { fr: "Reposez-vous.", zh: "好好休息。", lv: "A1" },
+      { fr: "Appliquez une compresse chaude.", zh: "敷热毛巾。", lv: "A2" },
+      { fr: "Faites des étirements doux.", zh: "做温和的拉伸运动。", lv: "A2" },
+      { fr: "Consultez un kinésithérapeute.", zh: "咨询理疗师。", lv: "B1" },
+      { fr: "Prenez des anti-inflammatoires.", zh: "服用消炎药。", lv: "B1" },
+    ],
+    dialogues: [
+      { who: "Médecin 医生", fr: "Est-ce que la douleur descend dans la jambe ?", zh: "疼痛是否向腿部蔓延？" },
+      { who: "Patient 患者", fr: "Oui, un peu dans la cuisse gauche.", zh: "是的，有点蔓延到左大腿。" },
+      { who: "Médecin 医生", fr: "C'est peut-être une sciatique. Je vous prescris des anti-douleurs.", zh: "可能是坐骨神经痛，我给您开止痛药。" },
+    ]
+  },
+  bras: {
+    fr: "Le bras",
+    zh: "手臂",
+    pron: "/bʁa/",
+    phrase: { fr: "J'ai mal au bras.", zh: "我手臂痛。" },
+    symptoms: [
+      { fr: "J'ai mal au bras.", zh: "我手臂痛。", lv: "A1" },
+      { fr: "Mon bras est gonflé.", zh: "我手臂肿了。", lv: "A2" },
+      { fr: "J'ai un bleu sur le bras.", zh: "我手臂有淤青。", lv: "A2" },
+      { fr: "Je ne peux pas lever le bras.", zh: "我无法抬起手臂。", lv: "B1" },
+      { fr: "J'ai une fracture probable.", zh: "我可能骨折了。", lv: "B1" },
+    ],
+    remedies: [
+      { fr: "Mettez de la glace.", zh: "敷冰袋。", lv: "A1" },
+      { fr: "Reposez le bras.", zh: "让手臂休息。", lv: "A1" },
+      { fr: "Surélevez le bras.", zh: "抬高手臂。", lv: "A2" },
+      { fr: "Faites une radio si nécessaire.", zh: "如有需要进行X光检查。", lv: "B1" },
+    ],
+    dialogues: [
+      { who: "Médecin 医生", fr: "Pouvez-vous bouger le bras ?", zh: "您能移动手臂吗？" },
+      { who: "Patient 患者", fr: "Non, c'est trop douloureux.", zh: "不行，太疼了。" },
+      { who: "Médecin 医生", fr: "Nous allons faire une radio.", zh: "我们来做X光检查。" },
+    ]
+  },
+  main: {
+    fr: "La main",
+    zh: "手",
+    pron: "/mɛ̃/",
+    phrase: { fr: "J'ai mal à la main.", zh: "我手痛。" },
+    symptoms: [
+      { fr: "J'ai mal à la main.", zh: "我手痛。", lv: "A1" },
+      { fr: "Ma main est gonflée.", zh: "我的手肿了。", lv: "A2" },
+      { fr: "J'ai des fourmillements dans la main.", zh: "我的手有麻刺感。", lv: "B1" },
+      { fr: "Je n'arrive pas à serrer le poing.", zh: "我无法握拳。", lv: "B1" },
+    ],
+    remedies: [
+      { fr: "Appliquez de la glace.", zh: "敷冰袋。", lv: "A1" },
+      { fr: "Immobilisez la main.", zh: "固定手部。", lv: "A2" },
+      { fr: "Surélevez la main.", zh: "抬高手部。", lv: "A2" },
+      { fr: "Consultez en cas de fracture.", zh: "若骨折请就医。", lv: "B1" },
+    ],
+    dialogues: [
+      { who: "Médecin 医生", fr: "Comment vous êtes-vous blessé(e) ?", zh: "您是怎么受伤的？" },
+      { who: "Patient 患者", fr: "Je suis tombé(e) et j'ai mis la main pour me retenir.", zh: "我跌倒了，用手撑地。" },
+      { who: "Médecin 医生", fr: "Je vais vérifier si vous avez une fracture.", zh: "我来检查是否有骨折。" },
+    ]
+  },
+  genou: {
+    fr: "Le genou",
+    zh: "膝盖",
+    pron: "/ʒənu/",
+    phrase: { fr: "J'ai mal au genou.", zh: "我膝盖痛。" },
+    symptoms: [
+      { fr: "J'ai mal au genou.", zh: "我膝盖痛。", lv: "A1" },
+      { fr: "Mon genou est gonflé.", zh: "我膝盖肿了。", lv: "A2" },
+      { fr: "Mon genou craque.", zh: "我的膝盖发出响声。", lv: "A2" },
+      { fr: "Je ne peux pas plier le genou.", zh: "我无法弯曲膝盖。", lv: "B1" },
+      { fr: "J'ai une entorse au genou.", zh: "我膝盖扭伤了。", lv: "B1" },
+    ],
+    remedies: [
+      { fr: "Mettez de la glace 15 minutes.", zh: "敷冰袋15分钟。", lv: "A1" },
+      { fr: "Reposez-vous.", zh: "好好休息。", lv: "A1" },
+      { fr: "Surélevez la jambe.", zh: "抬高腿部。", lv: "A2" },
+      { fr: "Portez une genouillère.", zh: "佩戴护膝。", lv: "A2" },
+      { fr: "Consultez un médecin si besoin.", zh: "如有需要请就医。", lv: "B1" },
+    ],
+    dialogues: [
+      { who: "Médecin 医生", fr: "Ça s'est produit comment ?", zh: "这是怎么发生的？" },
+      { who: "Patient 患者", fr: "Je faisais du sport. J'ai mal tourné.", zh: "我在运动时扭了膝盖。" },
+      { who: "Médecin 医生", fr: "Vous avez besoin d'une IRM.", zh: "您需要做核磁共振检查。" },
+    ]
+  },
+  jambe: {
+    fr: "La jambe",
+    zh: "腿",
+    pron: "/ʒɑ̃b/",
+    phrase: { fr: "J'ai mal à la jambe.", zh: "我腿痛。" },
+    symptoms: [
+      { fr: "J'ai mal à la jambe.", zh: "我腿痛。", lv: "A1" },
+      { fr: "J'ai une crampe à la jambe.", zh: "我腿抽筋了。", lv: "A2" },
+      { fr: "Ma jambe est enflée.", zh: "我的腿肿了。", lv: "A2" },
+      { fr: "J'ai du mal à marcher.", zh: "我走路困难。", lv: "A2" },
+      { fr: "J'ai une thrombose probable.", zh: "我可能有血栓。", lv: "B1" },
+    ],
+    remedies: [
+      { fr: "Étirez la jambe.", zh: "拉伸腿部。", lv: "A1" },
+      { fr: "Hydratez-vous bien.", zh: "多喝水，保持水分。", lv: "A1" },
+      { fr: "Massez le muscle douloureux.", zh: "按摩疼痛的肌肉。", lv: "A2" },
+      { fr: "Consultez si la jambe est très gonflée.", zh: "如果腿部严重肿胀请就医。", lv: "B1" },
+    ],
+    dialogues: [
+      { who: "Médecin 医生", fr: "La douleur est localisée ou générale ?", zh: "疼痛是局部的还是整体的？" },
+      { who: "Patient 患者", fr: "Elle est dans le mollet, derrière.", zh: "在小腿肚后侧。" },
+      { who: "Médecin 医生", fr: "Je vais faire une échographie pour vérifier.", zh: "我做超声波检查确认一下。" },
+    ]
+  },
+  pied: {
+    fr: "Le pied",
+    zh: "脚",
+    pron: "/pje/",
+    phrase: { fr: "J'ai mal au pied.", zh: "我脚痛。" },
+    symptoms: [
+      { fr: "J'ai mal au pied.", zh: "我脚痛。", lv: "A1" },
+      { fr: "J'ai une ampoule.", zh: "我起了水泡。", lv: "A2" },
+      { fr: "Je me suis tordu la cheville.", zh: "我扭了脚踝。", lv: "A2" },
+      { fr: "Mon pied est gonflé.", zh: "我脚肿了。", lv: "A2" },
+      { fr: "J'ai une entorse de la cheville.", zh: "我脚踝扭伤了。", lv: "B1" },
+    ],
+    remedies: [
+      { fr: "Reposez le pied.", zh: "让脚休息。", lv: "A1" },
+      { fr: "Mettez de la glace.", zh: "敷冰袋。", lv: "A1" },
+      { fr: "Surélevez le pied.", zh: "抬高脚部。", lv: "A2" },
+      { fr: "Portez une attelle si nécessaire.", zh: "如有需要佩戴夹板。", lv: "B1" },
+    ],
+    dialogues: [
+      { who: "Médecin 医生", fr: "Vous pouvez poser le pied par terre ?", zh: "您能把脚放在地上吗？" },
+      { who: "Patient 患者", fr: "Non, c'est trop douloureux.", zh: "不行，太疼了。" },
+      { who: "Médecin 医生", fr: "Nous allons faire une radio pour exclure une fracture.", zh: "我们做X光检查排除骨折可能。" },
+    ]
+  }
+};
+
+let currentPart = null;
+
+function openPanel(partId) {
+  const part = data[partId];
+  if (!part) return;
+
+  // Update active hotspot
+  document.querySelectorAll('.hs').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll(`.hs[data-part="${partId}"]`).forEach(el => el.classList.add('active'));
+
+  currentPart = partId;
+  const panel = document.getElementById('infoPanel');
+  const content = document.getElementById('panelContent');
+
+  content.innerHTML = `
+    <div class="panel-head">
+      <button class="close-btn" onclick="closePanel()">✕</button>
+      <div class="panel-fr-name">${part.fr}</div>
+      <div class="panel-zh">${part.zh}</div>
+      <span class="panel-pron">${part.pron}</span>
+    </div>
+    <div class="panel-body">
+      <div class="phrase-box">
+        <div class="phrase-label">📢 À dire au médecin · 对医生说</div>
+        <div class="phrase-fr">${part.phrase.fr}</div>
+        <div class="phrase-zh">${part.phrase.zh}</div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">症状 · Symptômes courants</div>
+        ${part.symptoms.map(s => `
+          <div class="item">
+            <span class="badge ${s.lv}">${s.lv}</span>
+            <div>
+              <div class="item-fr">${s.fr}</div>
+              <div class="item-zh">${s.zh}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">缓解办法 · Remèdes &amp; conseils</div>
+        ${part.remedies.map(r => `
+          <div class="item">
+            <span class="badge ${r.lv}">${r.lv}</span>
+            <div>
+              <div class="item-fr">${r.fr}</div>
+              <div class="item-zh">${r.zh}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">诊室对话 · Dialogue chez le médecin</div>
+        ${part.dialogues.map(d => `
+          <div class="dlg">
+            <div class="dlg-who">${d.who}</div>
+            <div class="dlg-fr">${d.fr}</div>
+            <div class="dlg-zh">${d.zh}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  panel.classList.add('open');
+}
+
+function closePanel() {
+  document.getElementById('infoPanel').classList.remove('open');
+  document.querySelectorAll('.hs').forEach(el => el.classList.remove('active'));
+  currentPart = null;
+}
+
+// Keyboard ESC to close
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closePanel();
+});
+</script>
+</body>
+</html>
